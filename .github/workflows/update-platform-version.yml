@@ -61,6 +61,10 @@ jobs:
       DOCKER_USERNAME: ${{ vars.DOCKER_USERNAME }}
       DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
     with:
+      # Build master as it is now. Without this the build uses the commit
+      # that started this run, which is before the platform update and
+      # version bump above, so the image held the previous release.
+      branch: master
       base_tag: master
       tags: master,develop,${{ needs.call-bump-version.outputs.new_version }}
 
